@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&display=swap');
+body{
+    font-family: "Platypi", sans-serif;
+}
+
+img{
+    width: 300px;
+}
+
+table {
+    border-collapse: collapse;
+  }
+  td, th {
+    padding: 5px;
+    border: 1px solid black;
+  }
