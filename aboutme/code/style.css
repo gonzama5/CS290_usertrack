@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&display=swap');
 body{
     font-family: "Platypi", sans-serif;
-    background-color: #F0F8EA;
+    background-color: #E1D89F;
 }
 
 img{
@@ -14,11 +14,23 @@ table {
 
 td, th {
   padding: 5px;
-  border: 1px solid black;
+  border: 1px solid #2C1320;
 }
+
+.page_container{
+  border-left: 300px solid #E1D89F;
+  border-right: 300px solid #E1D89F;
+
+}
+
+h1{
+  text-align: center;
+  font-size: 4rem;
+}
+
 /* Navagation tab*/
 nav{
-  background-color: #E4572E;
+  background-color: #27474E;
   position:sticky;
   top: 0;
   z-index: 1000;
@@ -38,37 +50,45 @@ nav ul li{
 
 nav ul li a{
   display: inline-block;
-  color:black;
+  color:#CD8B76;
   padding: 10px 20px;
   text-decoration: none;
+  font-weight: bold;
+  text-transform: uppercase;
 }
 
 /*contanct info*/
 .address-container{
-  float:right;
+  float: right;
   width: 20%;
-  margin-left: 10px;
-  margin-right: 10px;
-  background-color: #F0F66E;
+  margin-left: 30px;
+  background-color: #CD8B76;
   padding: 5px;
   text-align: center;
-  border: 5px solid #E4572E;
+  border: 3px solid #7D387D;
   overflow: hidden;
+  vertical-align: top;
 }
 
-h1{
-  text-align: center;
-  font-size: 4rem;
-}
-
-#Personal_Statement{
-  border: 5px solid #9D9C62;
-  width: 70%;
+#personal{
+  border: 3px solid #7D387D;
   padding: 5px;
-  overflow: hidden;
+  margin-bottom: 30px;
+  margin-right: 30px;
+  width: 60%;
+  display: inline-block;
+  vertical-align: top;
 }
-#Personal_Statement h2{
-  text-align: center;
+
+#school,
+#future {
+    display: inline-block;
+    width: 20%;
+    vertical-align: top;
+    border: 3px solid #7D387D;
+    padding: 20px;
+    margin-bottom: 20px;
+    margin-right: 20px;
 }
 
 footer{
