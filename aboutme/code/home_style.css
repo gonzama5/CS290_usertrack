@@ -1,39 +1,44 @@
 /*contanct info*/
 .address-container{
-    float: right;
-    width: 20%;
-    margin-left: 2%;
-    margin-right: 2%;
-    background-color: #CD8B76;
-    padding: 5px;
-    text-align: center;
-    border: 3px solid #7D387D;
-    overflow: hidden;
-    vertical-align: top;
-  }
-  
-  /*body for home page*/
-  #personal{
-    border: 3px solid #7D387D;
-    padding: 5px;
-    margin-bottom: 2%;
-    margin-left: 2%;
-    margin-right: 2%;
-    width: 60%;
-    display: inline-block;
-    vertical-align: top;
-    overflow: hidden;
-  }
-  
-  #school,
-  #future {
-      display: inline-block;
-      width: 20%;
-      vertical-align: top;
-      border: 3px solid #7D387D;
-      padding: 20px;
-      margin-bottom: 10%;
-    margin-left: 2%;
-    margin-right: 2%;
-      overflow: hidden;
-  }
+  border: 3px solid #7D387D;
+  background-color: #CD8B76;
+
+  float: right;
+  width: 20%;
+  margin-left: 2%;
+  margin-right: 2%;
+
+  padding: 5px;
+  text-align: center;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+/*body for home page*/
+#personal{
+  border: 3px solid #7D387D;
+
+  padding: 5px;
+  margin-bottom: 2%;
+  margin-left: 2%;
+  margin-right: 2%;
+  width: 60%;
+
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+}
+
+#school, #future {
+  border: 3px solid #7D387D;
+
+  width: 20%;
+  padding: 20px;
+  margin-bottom: 10%;
+  margin-left: 2%;
+  margin-right: 2%;
+
+  vertical-align: top;
+  display: inline-block;
+  overflow: hidden;
+}
