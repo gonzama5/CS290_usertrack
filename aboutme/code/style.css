@@ -51,4 +51,7 @@ footer{
   text-align: center;
   background-color: #27474E;
   color:#CD8B76;
+  bottom: 0;
+  width: 100%;
+  height: 15%;
 }
