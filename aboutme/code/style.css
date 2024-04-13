@@ -4,15 +4,14 @@ body{
     background-color: #E1D89F;
 }
 
-.page_container{
-  border-left: 300px solid #E1D89F;
-  border-right: 300px solid #E1D89F;
-
-}
-
 h1{
   text-align: center;
   font-size: 4rem;
+}
+
+h2 {
+  text-decoration: underline;
+  text-decoration-color: #27474E;
 }
 
 /* Navagation tab*/
@@ -42,6 +41,10 @@ nav ul li a{
   text-decoration: none;
   font-weight: bold;
   text-transform: uppercase;
+}
+
+a {
+  color: #27474E;
 }
 
 footer{

@@ -16,11 +16,26 @@ td,th {
 
 thead th:nth-child(odd) {
   background-color: #8D86C9;
+  text-transform: uppercase;
 }
 thead th:nth-child(even) {
   background-color: #CAC4CE;
+  text-transform: uppercase;
 }
 
 #title th{
   background-color: #9067C6;
+}
+
+td[rowspan]{
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+
+td{
+  background-color: #8D86C9;
+}
+
+.middle-column{
+  background-color: #CAC4CE;
 }
