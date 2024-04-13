@@ -1,0 +1,26 @@
+/* for course page */
+.description > h2,
+p {
+  text-align: center;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+td,th {
+  padding: 5px;
+  border: 2px solid black;
+}
+
+thead th:nth-child(odd) {
+  background-color: #8D86C9;
+}
+thead th:nth-child(even) {
+  background-color: #CAC4CE;
+}
+
+#title th{
+  background-color: #9067C6;
+}

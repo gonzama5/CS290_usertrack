@@ -4,19 +4,6 @@ body{
     background-color: #E1D89F;
 }
 
-img{
-    width: 300px;
-}
-
-table {
-    border-collapse: collapse;
-  }
-
-td, th {
-  padding: 5px;
-  border: 1px solid #2C1320;
-}
-
 .page_container{
   border-left: 300px solid #E1D89F;
   border-right: 300px solid #E1D89F;
@@ -57,40 +44,8 @@ nav ul li a{
   text-transform: uppercase;
 }
 
-/*contanct info*/
-.address-container{
-  float: right;
-  width: 20%;
-  margin-left: 30px;
-  background-color: #CD8B76;
-  padding: 5px;
-  text-align: center;
-  border: 3px solid #7D387D;
-  overflow: hidden;
-  vertical-align: top;
-}
-
-#personal{
-  border: 3px solid #7D387D;
-  padding: 5px;
-  margin-bottom: 30px;
-  margin-right: 30px;
-  width: 60%;
-  display: inline-block;
-  vertical-align: top;
-}
-
-#school,
-#future {
-    display: inline-block;
-    width: 20%;
-    vertical-align: top;
-    border: 3px solid #7D387D;
-    padding: 20px;
-    margin-bottom: 20px;
-    margin-right: 20px;
-}
-
 footer{
   text-align: center;
+  background-color: #27474E;
+  color:#CD8B76;
 }
