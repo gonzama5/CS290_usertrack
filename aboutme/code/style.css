@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&display=swap');
 body{
     font-family: "Platypi", sans-serif;
+    background-color: #F0F8EA;
 }
 
 img{
@@ -10,7 +11,66 @@ img{
 table {
     border-collapse: collapse;
   }
-  td, th {
-    padding: 5px;
-    border: 1px solid black;
-  }
+
+td, th {
+  padding: 5px;
+  border: 1px solid black;
+}
+/* Navagation tab*/
+nav{
+  background-color: #E4572E;
+  position:sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav ul{
+  list-style-type: none;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li{
+  display: inline;
+  margin-right: 40px;
+}
+
+nav ul li a{
+  display: inline-block;
+  color:black;
+  padding: 10px 20px;
+  text-decoration: none;
+}
+
+/*contanct info*/
+.address-container{
+  float:right;
+  width: 20%;
+  margin-left: 10px;
+  margin-right: 10px;
+  background-color: #F0F66E;
+  padding: 5px;
+  text-align: center;
+  border: 5px solid #E4572E;
+  overflow: hidden;
+}
+
+h1{
+  text-align: center;
+  font-size: 4rem;
+}
+
+#Personal_Statement{
+  border: 5px solid #9D9C62;
+  width: 70%;
+  padding: 5px;
+  overflow: hidden;
+}
+#Personal_Statement h2{
+  text-align: center;
+}
+
+footer{
+  text-align: center;
+}
