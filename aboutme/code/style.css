@@ -6,16 +6,43 @@ body {
 
 footer {
     text-align: center;
+    background-color: black;
+    color: white;
 }
 
 p {
     text-align: center;
 }
 
+h1,
+h2,
+h3,
+h4,
 h5 {
     text-align: center;
 }
 
 .card-header {
     text-align: center;
+}
+
+.container {
+    margin-top: 4%;
+    margin-bottom: 4%;
+}
+
+.with-border,
+.card {
+    border: 2px solid black;
+    border-radius: 5px;
+    margin-top: 2%;
+}
+
+.navbar-nav .nav-link:hover {
+    color: red;
+}
+
+
+a:hover {
+    color: red;
 }
