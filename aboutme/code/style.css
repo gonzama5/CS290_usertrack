@@ -46,3 +46,8 @@ h5 {
 a:hover {
     color: red;
 }
+
+.img-fluid {
+    max-width: 30%;
+    margin-top: 2%;
+}
