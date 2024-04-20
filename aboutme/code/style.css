@@ -1,3 +1,21 @@
-.navbar-nav .nav-item .nav-link {
-    color: blue;
+@import url('https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&display=swap');
+
+body {
+    font-family: "Platypi", sans-serif;
+}
+
+footer {
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+
+h5 {
+    text-align: center;
+}
+
+.card-header {
+    text-align: center;
 }
