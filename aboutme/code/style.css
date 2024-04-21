@@ -27,8 +27,8 @@ h5 {
 }
 
 .container {
-    margin-top: 4%;
-    margin-bottom: 4%;
+    margin-top: 2%;
+    margin-bottom: 5%;
 }
 
 .with-border,
@@ -37,11 +37,6 @@ h5 {
     border-radius: 5px;
     margin-top: 2%;
 }
-
-.navbar-nav .nav-link:hover {
-    color: red;
-}
-
 
 a:hover {
     color: red;
