@@ -46,3 +46,7 @@ a:hover {
     max-width: 30%;
     margin-top: 2%;
 }
+
+.table-bordered {
+    color: black;
+}
