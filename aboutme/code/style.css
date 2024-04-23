@@ -44,6 +44,7 @@ a:hover {
 
 a {
     color: #001861;
+    text-decoration: underline;
 }
 
 .img-fluid {
@@ -52,5 +53,9 @@ a {
 }
 
 .table-bordered {
+    color: black;
+}
+
+caption {
     color: black;
 }
