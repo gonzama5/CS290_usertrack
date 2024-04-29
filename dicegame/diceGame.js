@@ -16,20 +16,12 @@ function score() {
     for (let dieNum = 1; dieNum < 6; dieNum++) {
         numArr.push(getDieValue(dieNum));
     }
-    function compareNumbers(a, b) {
-        if (a < b) {
-            return -1;
-        }
-        else if (a > b) {
-            return 1;
-        }
-        return 0;
-    }
 
     numArr.sort(compareNumbers);
     let sortedString = numArr.join('');
 
-    let chanceTotal = chance(sortedString);
+    //get the possible scores
+    let chanceTotal = chance();
 
     let threeTotal = ThreeKind(sortedString);
     let fourTotal = FourKind(sortedString);
@@ -39,27 +31,43 @@ function score() {
 
     let houseCount = fullHouse(sortedString);
 
-    displayScoring(`Chance: ${chanceTotal}
+    let smallCount = smallStraight(numArr);
+    let largeCount = largeStraight(sortedString);
 
+
+    //Display possible scores
+    displayScoring(`Chance: ${chanceTotal}
 Three of a kind: ${threeTotal}
 Four of a kind: ${fourTotal}
 Five of a kind: ${fiveTotal}
-
 Ones: ${numberCount[0]}
 Twos: ${numberCount[1] * 2}
 Threes: ${numberCount[2] * 3}
 Fours: ${numberCount[3] * 4}
 Fives: ${numberCount[4] * 5}
 Sixes: ${numberCount[5] * 6}
+Full House: ${houseCount}
+Small Straight: ${smallCount}
+Large Straight: ${largeCount}`);
 
-Full House: ${houseCount}`);
+}
+
+
+function compareNumbers(a, b) {
+    if (a < b) {
+        return -1;
+    }
+    else if (a > b) {
+        return 1;
+    }
+    return 0;
 }
 
 //find a three of a kind
-function ThreeKind(input) {
+function ThreeKind(string) {
     let three = /(\d)\1\1/;
     let total = 0;
-    if (three.test(input)) {
+    if (three.test(string)) {
         for (let dieNum = 1; dieNum < 6; dieNum++) {
             total = total + parseInt(getDieValue(dieNum));
         }
@@ -68,10 +76,10 @@ function ThreeKind(input) {
 }
 
 //find a four of a kind
-function FourKind(input) {
+function FourKind(string) {
     let four = /(\d)\1\1\1/;
     let total = 0;
-    if (four.test(input)) {
+    if (four.test(string)) {
         for (let dieNum = 1; dieNum < 6; dieNum++) {
             total = total + parseInt(getDieValue(dieNum));
         }
@@ -80,10 +88,10 @@ function FourKind(input) {
 }
 
 //find a five of a kind
-function FiveKind(input) {
+function FiveKind(string) {
     let five = /(\d)\1\1\1\1/;
     let total = 0;
-    if (five.test(input)) {
+    if (five.test(string)) {
         for (let dieNum = 1; dieNum < 6; dieNum++) {
             total = total + parseInt(getDieValue(dieNum));
         }
@@ -92,16 +100,17 @@ function FiveKind(input) {
 }
 
 //find score for number's
-function numbers(input) {
+function numbers(array) {
     let numScore = [0, 0, 0, 0, 0, 0];
-    for (let i = 0; i < input.length; i++) {
-        let num = input[i];
+    for (let i = 0; i < array.length; i++) {
+        let num = array[i];
         numScore[num - 1]++;
     }
     return numScore;
 }
 
-function chance(input) {
+//find score for chance
+function chance() {
     let total = 0;
     for (let dieNum = 1; dieNum < 6; dieNum++) {
         total = total + parseInt(getDieValue(dieNum));
@@ -109,22 +118,60 @@ function chance(input) {
     return total;
 }
 
-function fullHouse(input) {
+//find if there is a fullhouse
+function fullHouse(string) {
     let house_one = /(\d)\1\1(\d)\2/;
     let house_two = /(\d)\1(\d)\2\2/;
     let total = 0;
-    if (house_one.test(input) || house_two.test(input)) {
+    if (house_one.test(string) || house_two.test(string)) {
         total = 25;
         let five = /(\d)\1\1\1\1/;
-        if (five.test(input)) {
+        if (five.test(string)) {
             total = 0;
         }
     }
     return total;
 }
 
-function smallStraight(input) {
+//find if there is a largestStraight
+function largeStraight(string) {
+    let largeStraightPattern = /(12345)|(23456)/;
+    if (largeStraightPattern.test(string)) {
+        return 40;
+    } else {
+        return 0;
+    }
+}
 
+//use sorted array, use noRepeats to remove unwanted elements
+function smallStraight(array) {
+    let arr = noRepeats(array);
+    if (arr.length < 4) {
+        return 0;
+    }
+    for (let i = 0; i <= arr.length - 4; i++) {
+        if (isConsecutive([arr[i], arr[i + 1]])) {
+            return 30;
+        }
+    }
+    return 0;
+}
+
+//check if its consecutive
+function isConsecutive(input) {
+    for (let i = 0; i < input.length - 1; i++) {
+        if (input[i + 1] - input[i] !== 1) {
+            return false;
+        }
+    }
+    return true;
+}
+
+//learned from https://www.youtube.com/watch?v=sQKa_xUL8Iw&ab_channel=CodeCanvas
+//creates an object with new Set(input) Set's are made to have unique elements only
+//... is responsible for returning the object created by set back to an array.
+function noRepeats(array) {
+    return [...new Set(array)];
 }
 
 //------------------------------------------------
