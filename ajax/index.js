@@ -34,6 +34,31 @@ function displayCards(cardData) {
         const cardDiv = document.createElement("div");
         cardDiv.classList.add("card");
 
+        switch (card.type) {
+            case "Spell Card":
+                cardDiv.style.backgroundColor = "lightblue";
+                break;
+            case "Trap Card":
+                cardDiv.style.backgroundColor = "#FFB6C1";
+                break;
+            case "Normal Monster":
+            case "Effect Monster":
+                cardDiv.style.backgroundColor = "lightcoral";
+                break;
+            case "Ritual Effect Monster":
+                cardDiv.style.backgroundColor = "lightcoral";
+                break;
+            case "Fusion Monster":
+                cardDiv.style.backgroundColor = "#800080";
+                break;
+            case "Synchro Monster":
+                cardDiv.style.backgroundColor = "white";
+                break;
+            default:
+                cardDiv.style.backgroundColor = "lightgray";
+        }
+
+
         const imgContainer = document.createElement("div");
         imgContainer.classList.add("img-container");
 
@@ -152,3 +177,5 @@ function RecentRarity(cardSets) {
 
     return container;
 }
+
+const inputValue = document.querySelector('#inputField1').value;
