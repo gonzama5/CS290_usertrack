@@ -178,4 +178,29 @@ function RecentRarity(cardSets) {
     return container;
 }
 
-const inputValue = document.querySelector('#inputField1').value;
+async function fetch_by_Name(name) {
+    const url = `https://db.ygoprodeck.com/api/v7/cardinfo.php?name=${name}`;
+    const encoded = encodeURI(url);
+    console.log(encoded);
+    try {
+        const response = await fetch(url);
+        if (response.status !== 200) {
+            throw new Error('Failed to fetch data');
+        }
+        const cardData = await response.json();
+        clear();
+        displayCards(cardData.data);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+document.getElementById('searchBtn').addEventListener('click', function () {
+    const searchVal = document.getElementById('inputField1').value;
+    fetch_by_Name(searchVal);
+})
+
+function clear() {
+    const container = document.querySelector(".container");
+    container.innerHTML = "";
+}
