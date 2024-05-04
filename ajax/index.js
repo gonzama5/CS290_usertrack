@@ -22,8 +22,8 @@ fetchData();
 
 function displayCards(cardData) {
     const container = document.querySelector(".container");
-    container.style.marginLeft = '10%';
-    container.style.marginRight = '10%';
+    container.style.marginLeft = '5%';
+    container.style.marginRight = '5%';
 
     const title = document.createElement("h1");
     title.textContent = 'Yu Gi Oh! Blue Eye Cards';
@@ -33,14 +33,30 @@ function displayCards(cardData) {
     cardData.forEach(card => {
         const cardDiv = document.createElement("div");
         cardDiv.classList.add("card");
-        cardDiv.innerHTML = ` <h2>Name: ${card.name}</h2>`;
-        createimg(card.card_images, cardDiv);
-        createTable(card, cardDiv);
-        cardDiv.appendChild(priceList(card.card_prices));
+
+        const imgContainer = document.createElement("div");
+        imgContainer.classList.add("img-container");
+
+        const infoContainer = document.createElement("div");
+        infoContainer.classList.add("info-container");
+
+        cardDiv.appendChild(imgContainer);
+        cardDiv.appendChild(infoContainer);
+
+        const nameHeader = document.createElement("h2");
+        nameHeader.textContent = card.name;
+        infoContainer.appendChild(nameHeader);
+
+        createimg(card.card_images, imgContainer);
+        createTable(card, infoContainer);
+        infoContainer.appendChild(priceList(card.card_prices));
+        infoContainer.appendChild(RecentRarity(card.card_sets));
 
         container.appendChild(cardDiv);
-    })
+    });
 }
+
+
 
 function createTable(card, container) {
     const table = document.createElement("table");
@@ -76,22 +92,22 @@ function createTable(card, container) {
 }
 
 function createimg(cardImages, cardDiv) {
-    const imgElement = document.createElement("img");
-    imgElement.style.width = '30%';
-    imgElement.style.border = '10px solid black';
-    imgElement.style.margin = '1%';
-
-    cardImages.forEach(image => {
-        imgElement.src = image.image_url;
+    if (cardImages.length > 0) {
+        const imgElement = document.createElement("img");
+        imgElement.style.width = '60%';
+        imgElement.src = cardImages[0].image_url;
         cardDiv.appendChild(imgElement);
-    });
+    }
 }
 
 function priceList(prices) {
-    const list = document.createElement("ul");
+    const container = document.createElement("div");
+
     const title = document.createElement("h3");
     title.textContent = 'Price Information: ';
-    list.appendChild(title);
+    container.appendChild(title);
+
+    const list = document.createElement("ul");
 
     prices.forEach(price => {
         const amazonItem = document.createElement("li");
@@ -113,20 +129,26 @@ function priceList(prices) {
         const tcgplayerItem = document.createElement("li");
         tcgplayerItem.textContent = `TCGPlayer: ${price.tcgplayer_price}`;
         list.appendChild(tcgplayerItem);
-    })
+    });
 
-    return list;
+    container.appendChild(title);
+    container.appendChild(list);
+
+    return container;
 }
 
 function RecentRarity(cardSets) {
     const container = document.createElement("div");
 
-    const mostRecent = cardSets[cardsSets.length - 1];
+    const mostRecent = cardSets[cardSets.length - 1];
     const title = document.createElement("h3");
     title.textContent = 'Most Recent Rarity';
 
     const info = document.createElement("p");
-    info.textContent = `Set Name: ${mostRecentSet.set_name}, Rarity: ${mostRecentSet.set_rarity}`;
-    container.appendChild(info);
-}
+    info.textContent = `Set Name: ${mostRecent.set_name}, Rarity: ${mostRecent.set_rarity}`;
 
+    container.appendChild(title);
+    container.appendChild(info);
+
+    return container;
+}
