@@ -11,11 +11,13 @@ app.get('/', (req, res) => {
     res.sendFile(__dirname + '/public/index.html')
 })
 
-
-
 app.use((req, res) => {
     res.status(404)
     res.sendFile(__dirname + '/public/error.html');
 })
+
+import { default as routes } from './routes/routes.mjs';
+app.use('/route', routes);
+
 
 app.listen(PORT, () => { console.log(`Server Started. Listening on port ${PORT}`) })
