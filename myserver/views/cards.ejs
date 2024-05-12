@@ -1,0 +1,28 @@
+<%- include("header.ejs", { title:"Cards"}) %>
+
+    <h1>Cards</h1>
+    <hr>
+    <% cards.forEach(card=> { %>
+        <div class="card">
+            <h2>
+                <%= card.name %>
+            </h2>
+            <ul>
+                <li>
+                    <%= card.archetype %>
+                </li>
+                <li>
+                    <%= card.race %>
+                </li>
+                <li>
+                    <%= card.type %>
+                </li>
+                <li>
+                    <%= card.desc %>
+                </li>
+            </ul>
+        </div>
+        <% }); %>
+            </body>
+
+            </html>

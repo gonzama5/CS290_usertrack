@@ -9,8 +9,8 @@ routes.get('/cards', async (req, res) => {
         if (!response.ok) {
             throw new Error(`${response.status} ${response.statusText}`);
         }
-        const cards = await response.json();
-        res.json(cards);
+        const cardData = await response.json();
+        res.render("cards", { cards: cardData.data });
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Server Error' });
@@ -28,7 +28,7 @@ routes.get('/cards/:frame', async (req, res) => {
         const cards = responseData.data;
         const filteredCards = cards.filter(card => card.frameType === frameType);
 
-        res.json(filteredCards);
+        res.render("cards", { cards: filteredCards });
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Server Error' });

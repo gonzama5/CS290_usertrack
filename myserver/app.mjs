@@ -1,9 +1,13 @@
 import { default as express } from 'express';
 import { default as path } from 'path';
+import { default as ejs } from 'ejs';
 
 const __dirname = import.meta.dirname;
 const PORT = 3000;
 const app = express();
+
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
 
 app.use(express.static(path.join(__dirname, 'public')));
 
