@@ -1,0 +1,37 @@
+<%- include("header.ejs", { title: "Names" }) %>
+
+    <h1>Searched Card</h1>
+    <hr>
+
+    <% if (card) { %>
+        <div class="card">
+            <h2>
+                <%= card.name %>
+            </h2>
+            <ul>
+                <li>
+                    <%= card.archetype %>
+                </li>
+                <li>
+                    <%= card.race %>
+                </li>
+                <li>
+                    <%= card.type %>
+                </li>
+                <li>
+                    <%= card.desc %>
+                </li>
+            </ul>
+        </div>
+
+        <% } else { %>
+            <p>No card found with the specified name.</p>
+            <% } %>
+
+                <footer>
+                    <p>&#169; Copyright 2099 by GodinezINC. All rights reserved</p>
+                </footer>
+
+                </body>
+
+                </html>

@@ -5,7 +5,9 @@
     <% cards.forEach(card=> { %>
         <div class="card">
             <h2>
-                <%= card.name %>
+                <a href="/name/<%= card.name %>">
+                    <%= card.name %>
+                </a>
             </h2>
             <ul>
                 <li>
@@ -23,6 +25,10 @@
             </ul>
         </div>
         <% }); %>
+
+            <footer>
+                <p>&#169;Copyright 2099 by GodinezINC. All rights reserved</p>
+            </footer>
             </body>
 
             </html>

@@ -14,7 +14,12 @@ routes.get('/:cardName', async (req, res) => {
         const cards = responseData.data;
         const filteredCards = cards.filter(card => card.name === cardName);
 
-        res.json(filteredCards);
+        let cardData = null;
+        if (filteredCards.length > 0) {
+            cardData = filteredCards[0];
+        }
+
+        res.render("names", { card: cardData });
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Server Error' });

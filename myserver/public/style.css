@@ -12,3 +12,35 @@ body {
     margin: 1rem;
 
 }
+
+.multiple {
+    border: 1px solid black;
+    padding: 1rem;
+    background-color: lightblue;
+    border-radius: 8px;
+    margin: 1rem;
+}
+
+.single {
+    border: 1px solid black;
+    padding: 1rem;
+    background-color: lightgreen;
+    border-radius: 8px;
+    margin: 1rem;
+}
+
+.error {
+    border: 1px solid black;
+    padding: 1rem;
+    background-color: lightcoral;
+    border-radius: 8px;
+    margin: 1rem;
+}
+
+footer {
+    border: 1px solid black;
+    border-radius: 1px;
+    margin: 1rem;
+    text-align: center;
+    color: black;
+}
