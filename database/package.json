@@ -4,6 +4,7 @@
     "private": true,
     "scripts": {
         "addData": "node addData.mjs",
+        "testData": "node testData.mjs",
         "start": "node ./app.mjs",
         "develop": "nodemon ./app.mjs",
         "debugmac": "DEBUG=* & npm run develop",
@@ -12,6 +13,7 @@
     "dependencies": {
         "ejs": "^3.1.10",
         "express": "^4.19.2",
+        "mongodb": "^6.6.2",
         "mongoose": "^8.4.0"
     }
 }
