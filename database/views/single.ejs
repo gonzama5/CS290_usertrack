@@ -1,6 +1,5 @@
 <%- include("header.ejs", { title: flowerSingle.name}) %>
 
-
     <h1>
         <%=flowerSingle.name%>
     </h1>
@@ -16,7 +15,12 @@
         </h2>
         <ul>
             <li>
-                Lives for <%= flowerSingle.lifeSpan %> Days
+                Lives for <%= flowerSingle.lifeSpan %> Days,
+                    <% if (flowerSingle.lifeSpan> 10) { %>
+                        <span id="lifeSpan"> WOW!</span>
+                        <% } else { %>
+                            <span id="lifeSpan"> so sad</span>
+                            <% } %>
             </li>
             <li>
                 Grows in:
@@ -47,18 +51,30 @@
             Regions
         </h2>
         <% flowerSingle.regions.forEach(function(region){ %>
-            <h3>
-                <%= region.regionName %>
-            </h3>
-            <ul>
-                <li>
-                    Climate: <%=region.climate %>
-                </li>
-                <li>
-                    Average temp: <%= region.avgTemp %> °F
-                </li>
-            </ul>
+            <div id="<%= region.regionName.replace(/\s+/g, '') %>">
+                <h3>
+                    <%= region.regionName %>
+                </h3>
+                <ul>
+                    <li>
+                        Climate: <%=region.climate %>
+                    </li>
+                    <li>
+                        Average temp: <%= region.avgTemp %> °F
+                    </li>
+                </ul>
+            </div>
             <% }); %>
+    </div>
+
+    <div class="flower">
+        <h2>
+            Last Region Name
+        </h2>
+        <p>
+            <%= flowerSingle.lastRegionName %>
+        </p>
+    </div>
 
     </div>
 

@@ -10,7 +10,50 @@ body {
     background-color: white;
     border-radius: 8px;
     margin: 1rem;
+}
 
+#Europe {
+    background-color: lightblue;
+
+    border: 1px solid black;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem;
+}
+
+#Asia {
+    background-color: lightgreen;
+    border: 1px solid black;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem;
+}
+
+#NorthAmerica {
+    background-color: lightpink;
+
+    border: 1px solid black;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem;
+}
+
+#SouthAmerica {
+    background-color: lightseagreen;
+
+    border: 1px solid black;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem;
+}
+
+#SouthAsia {
+    background-color: lightslategray;
+
+    border: 1px solid black;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem;
 }
 
 .error {
