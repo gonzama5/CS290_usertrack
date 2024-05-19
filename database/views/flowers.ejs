@@ -1,0 +1,37 @@
+<%- include("header.ejs", { title:"Flowers"}) %>
+
+
+    <h1>Flowers</h1>
+    <hr>
+    <% flowerList.forEach(function(flower) { %>
+        <div class="flower">
+            <h2>
+                <a href="<%= flower.url %>">
+                    <%= flower.name %>
+                </a>
+            </h2>
+            <ul>
+                <li>
+                    Lives for <%= flower.lifeSpan %> Days
+                </li>
+                <li>
+                    Grows in <%= flower.seasons %>
+                </li>
+            </ul>
+
+        </div>
+        <% }); %>
+
+            <div class="flower">
+                <h2>Error Page</h2>
+                <ul>
+                    <li><a href="/wow">404 Error</a></li>
+                </ul>
+            </div>
+
+            <footer>
+                <p>&#169;Copyright 2099 by GodinezINC. All rights reserved</p>
+            </footer>
+            </body>
+
+            </html>

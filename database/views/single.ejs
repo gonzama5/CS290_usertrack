@@ -1,0 +1,70 @@
+<%- include("header.ejs", { title: flowerSingle.name}) %>
+
+
+    <h1>
+        <%=flowerSingle.name%>
+    </h1>
+    <hr>
+    <div class="flower">
+        <p>
+            Return to all <a href="/">flowers </a>
+        </p>
+    </div>
+    <div class="flower">
+        <h2>
+            General Information
+        </h2>
+        <ul>
+            <li>
+                Lives for <%= flowerSingle.lifeSpan %> Days
+            </li>
+            <li>
+                Grows in:
+                <ul>
+                    <% flowerSingle.seasons.forEach(function(season) { %>
+                        <li>
+                            <%= season %>
+                        </li>
+                        <% }); %>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <div class="flower">
+        <h2>
+            Types of <%= flowerSingle.name %>s
+        </h2>
+        <ul>
+            <% flowerSingle.types.forEach(function(type) { %>
+                <li>
+                    <%= type %>
+                </li>
+                <% }); %>
+        </ul>
+    </div>
+    <div class="flower">
+        <h2>
+            Regions
+        </h2>
+        <% flowerSingle.regions.forEach(function(region){ %>
+            <h3>
+                <%= region.regionName %>
+            </h3>
+            <ul>
+                <li>
+                    Climate: <%=region.climate %>
+                </li>
+                <li>
+                    Average temp: <%= region.avgTemp %> °F
+                </li>
+            </ul>
+            <% }); %>
+
+    </div>
+
+    <footer>
+        <p>&#169;Copyright 2099 by GodinezINC. All rights reserved</p>
+    </footer>
+    </body>
+
+    </html>

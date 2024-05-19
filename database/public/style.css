@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&display=swap');
+
+body {
+    font-family: "Platypi", sans-serif;
+}
+
+.flower {
+    border: 1px solid black;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 8px;
+    margin: 1rem;
+
+}
+
+.error {
+    border: 1px solid black;
+    padding: 1rem;
+    background-color: lightcoral;
+    border-radius: 8px;
+    margin: 1rem;
+}
+
+footer {
+    border: 1px solid black;
+    border-radius: 1px;
+    margin: 1rem;
+    text-align: center;
+    color: black;
+}
