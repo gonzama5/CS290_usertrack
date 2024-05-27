@@ -2,15 +2,43 @@ import { default as mongoose } from "mongoose";
 const Schema = mongoose.Schema;
 
 var FlowersSchema = new Schema({
-    name: { type: String, required: true },
-    lifeSpan: { type: Number, required: true },
-    types: [{ type: String }],
-    regions: [{
-        regionName: { type: String, required: true },
-        climate: { type: String },
-        avgTemp: { type: Number },
+    name: {
+        type: String,
+        required: true,
+        minlength: 2,
+        maxlength: 100
+    },
+    lifeSpan: {
+        type: Number,
+        required: true,
+        min: 0,
+        max: 100
+    },
+    types: [{
+        type: String
     }],
-    seasons: [{ type: String }]
+    regions: [{
+        regionName: {
+            type: String,
+            required: true,
+            enum: ['Europe', 'Asia', 'North America', 'South America', 'South Asia'],
+            minlength: 2,
+            maxlength: 100
+        },
+        climate: {
+            type: String,
+            enum: ['Cold', 'Cool', 'Warm', 'Hot', '']
+        },
+        avgTemp: {
+            type: Number,
+            min: -50,
+            max: 100
+        }
+    }],
+    seasons: [{
+        type: String,
+        enum: ['Spring', 'Summer', 'Fall', 'Winter']
+    }]
 });
 
 FlowersSchema.virtual("url").get(function () {

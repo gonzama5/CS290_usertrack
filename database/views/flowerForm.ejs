@@ -1,0 +1,129 @@
+<%- include("header.ejs", { title:"Create"}) %>
+
+    <h1>Flower Form</h1>
+    <hr>
+
+    <form action="/flowers/create" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" value="<%= flower.name %>" placeholder="Enter flower name"
+            required><br>
+
+        <label for="lifeSpan">Life Span:</label>
+        <input type="number" id="lifeSpan" name="lifeSpan" value="<%= flower.lifeSpan %>"
+            placeholder="Enter lifespan (1 - 99)" required><br>
+
+        <label for="types">Types:</label>
+        <input type="text" id="types" name="types" value="<%= flower.types %>"
+            placeholder="Enter types separated by commas" style="width: 400px;"><br>
+
+        <label for="regions">Regions:</label>
+        <div id="regionsContainer">
+            <% if (flower.regions.length> 0) { %>
+                <% flower.regions.forEach(function(region, index) { %>
+                    <div class="region">
+                        <label for="regionName<%= index %>">Region Name:</label>
+                        <input type="text" id="regionName<%= index %>" name="regions[<%= index %>][regionName]"
+                            value="<%= region.regionName %>" placeholder="Enter region name" required>
+                        <br>
+
+                        <label for="climate<%= index %>">Climate:</label>
+                        <select id="climate<%= index %>" name="regions[<%= index %>][climate]">
+                            <option value="Cold" <%=region.climate==='Cold' ? 'selected' : '' %>>Cold</option>
+                            <option value="Cool" <%=region.climate==='Cool' ? 'selected' : '' %>>Cool</option>
+                            <option value="Warm" <%=region.climate==='Warm' ? 'selected' : '' %>>Warm</option>
+                            <option value="Hot" <%=region.climate==='Hot' ? 'selected' : '' %>>Hot</option>
+                        </select>
+                        <br>
+
+                        <label for="avgTemp<%= index %>">Average Temperature:</label>
+                        <input type="number" id="avgTemp<%= index %>" name="regions[<%= index %>][avgTemp]"
+                            value="<%= region.avgTemp %>" placeholder="Enter average temperature" min="-50" max="100">
+                        <br>
+                    </div>
+                    <% }); %>
+                        <% } else { %>
+                            <div class="region">
+                                <label for="regionName">Region Name:</label>
+                                <input type="text" id="regionName" name="regions[0][regionName]"
+                                    placeholder="Enter region name" required>
+                                <br>
+
+                                <label for="climate">Climate:</label>
+                                <select id="climate" name="regions[0][climate]">
+                                    <option value="Cold">Cold</option>
+                                    <option value="Cool">Cool</option>
+                                    <option value="Warm">Warm</option>
+                                    <option value="Hot">Hot</option>
+                                </select>
+                                <br>
+
+                                <label for="avgTemp">Average Temperature:</label>
+                                <input type="number" id="avgTemp" name="regions[0][avgTemp]"
+                                    placeholder="Enter average temperature" min="-50" max="100">
+                                <br>
+                            </div>
+                            <% } %>
+        </div>
+
+        <button type="button" id="addRegion">Add Another Region</button><br>
+
+        <label for="seasons">Seasons:</label><br>
+        <input type="checkbox" id="spring" name="seasons" value="Spring" <% if (flower.seasons.includes('Spring')) { %>
+        checked <% } %>>
+            <label for="spring">Spring</label><br>
+
+            <input type="checkbox" id="summer" name="seasons" value="Summer" <% if (flower.seasons.includes('Summer')) {
+                %> checked <% } %>>
+                <label for="summer">Summer</label><br>
+
+                <input type="checkbox" id="fall" name="seasons" value="Fall" <% if (flower.seasons.includes('Fall')) {
+                    %> checked <% } %>>
+                    <label for="fall">Fall</label><br>
+
+                    <input type="checkbox" id="winter" name="seasons" value="Winter" <% if
+                        (flower.seasons.includes('Winter')) { %> checked <% } %>>
+                        <label for="winter">Winter</label><br>
+
+                        <button type="submit">Create</button>
+    </form>
+
+    <footer>
+        <p>&#169; Copyright 2099 by GodinezINC. All rights reserved</p>
+    </footer>
+    </body>
+
+    </html>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let regionsContainer = document.getElementById('regionsContainer');
+            let addRegionButton = document.getElementById('addRegion');
+
+            let regionCount = <%= (flower.regions && flower.regions.length > 0) ? flower.regions.length - 1 : 0 %>;
+
+            addRegionButton.addEventListener('click', function () {
+                regionCount++;
+                var newRegion = document.createElement('div');
+                newRegion.classList.add('region');
+                newRegion.innerHTML = `
+                        <label for="regionName${regionCount}">Region Name:</label>
+                        <input type="text" id="regionName" name="regions" required>
+                        <br>
+    
+                        <label for="climate">Climate:</label>
+                        <select id="climate" name="climate">
+                            <option value="Cold">Cold</option>
+                            <option value="Cool">Cool</option>
+                            <option value="Warm">Warm</option>
+                            <option value="Hot">Hot</option>
+                        </select>
+                        <br>
+    
+                        <label for="avgTemp">Average Temperature:</label>
+                        <input type="number" id="avgTemp" name="avgTemp" min="-50" max="100">
+                        <br>
+                    `;
+                regionsContainer.appendChild(newRegion);
+            });
+        });
+    </script>
