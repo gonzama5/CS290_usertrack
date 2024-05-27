@@ -44,4 +44,61 @@ router.get("/flowers/update/:id", async function (req, res, next) {
     }
 });
 
+router.post("/flowers/update/:id", async function (req, res, next) {
+    try {
+        const flowerId = req.params.id;
+        let flower = await Flower.findById(flowerId).exec();
+
+        if (!flower) {
+            flower = new Flower({
+                _id: flowerId,
+                name: req.body.name,
+                lifeSpan: req.body.lifeSpan,
+                types: req.body.types.split(',').map(type => type.trim()),
+                regions: [],
+                seasons: []
+            });
+        } else {
+            console.log("Step 1: Existing flower:", flower.toObject());
+
+            flower.name = req.body.name;
+            flower.lifeSpan = req.body.lifeSpan;
+            flower.types = req.body.types.split(',').map(type => type.trim());
+        }
+
+        console.log("Step 2: Form data:", req.body);
+
+
+        flower.regions = [];
+        for (let key in req.body) {
+            if (key.startsWith('regions[') && key.endsWith('].regionName')) {
+                let index = key.match(/\d+/)[0];
+                flower.regions.push({
+                    regionName: req.body[`regions[${index}].regionName`] || "",
+                    climate: req.body[`regions[${index}].climate`] || "",
+                    avgTemp: req.body[`regions[${index}].avgTemp`] || ""
+                });
+            }
+        }
+
+        console.log("Step 3: Updated regions:", flower.regions);
+
+        flower.seasons = Array.isArray(req.body['seasons[]']) ? req.body['seasons[]'] : [req.body['seasons[]']];
+        flower.seasons = flower.seasons.filter(season => season);
+
+        console.log("Step 4: Updated seasons:", flower.seasons);
+
+        await flower.save();
+
+        console.log("Step 5: Saved flower:", flower.toObject());
+
+        res.redirect(`/flowers/id/${flower._id}`);
+    } catch (err) {
+
+        console.error("Error updating flower:", err);
+        next(err);
+    }
+});
+
+
 export default router;

@@ -8,6 +8,8 @@ const __dirname = import.meta.dirname;
 const PORT = 3000;
 const app = express();
 
+app.use(express.urlencoded({ extended: false }));
+
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
