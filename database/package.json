@@ -11,6 +11,7 @@
         "debugwin": "set DEBUG=* & npm run develop"
     },
     "dependencies": {
+        "data": "^0.6.1",
         "ejs": "^3.1.10",
         "express": "^4.19.2",
         "mongodb": "^6.6.2",
