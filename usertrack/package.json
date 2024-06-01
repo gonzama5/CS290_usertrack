@@ -1,0 +1,22 @@
+{
+    "name": "mongoosebasics",
+    "version": "0.0.0",
+    "private": true,
+    "scripts": {
+        "addData": "node addData.mjs",
+        "testData": "node testData.mjs",
+        "start": "node ./app.mjs",
+        "develop": "nodemon ./app.mjs",
+        "debugmac": "DEBUG=* & npm run develop",
+        "debugwin": "set DEBUG=* & npm run develop"
+    },
+    "dependencies": {
+        "connect-mongodb-session": "^5.0.0",
+        "cookie-parser": "^1.4.6",
+        "ejs": "^3.1.10",
+        "express": "^4.19.2",
+        "express-session": "^1.18.0",
+        "mongodb": "^6.6.2",
+        "mongoose": "^8.4.0"
+    }
+}

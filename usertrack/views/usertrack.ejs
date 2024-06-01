@@ -1,0 +1,49 @@
+<%- include("header.ejs", { title: 'WOW'}) %>
+
+<h1>
+    COOKIES ASSIGNMENT
+</h1>
+<hr>
+
+<div class="container">
+    <p>You have viewed this page <span id="viewCount"><%= viewCount %></span> times on this computer!!!</p>
+</div>
+<script>
+    function setCookie(name, value, days) {
+        var expires = "";
+        if (days) {
+            var date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            expires = "; expires=" + date.toUTCString();
+        }
+        document.cookie = name + "=" + (value || "") + expires + "; path=/";
+    }
+
+    function getCookie(name) {
+        var nameEQ = name + "=";
+        var cookies = document.cookie.split(';');
+        for(var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i];
+            while (cookie.charAt(0) == ' ') {
+                cookie = cookie.substring(1, cookie.length);
+            }
+            if (cookie.indexOf(nameEQ) == 0) {
+                return cookie.substring(nameEQ.length, cookie.length);
+            }
+        }
+        return null;
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        var viewCountSpan = document.getElementById("viewCount");
+        var viewCount = parseInt(getCookie("viewCount")) || <%= viewCount %>;
+        viewCountSpan.textContent = viewCount;
+
+        setCookie("viewCount", viewCount,1);
+    });
+</script>
+<footer>
+    <p>&#169; Copyright 2099 by GodinezINC. All rights reserved</p>
+</footer>
+</body>
+</html>
