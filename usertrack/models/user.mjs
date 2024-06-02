@@ -2,12 +2,15 @@ import { default as mongoose } from "mongoose";
 const Schema = mongoose.Schema;
 
 var userSchema = new Schema({
-    name:{
+    name: {
         type: String,
+        required: true
     },
-    counter:{
-        type: Number,
+    choice: {
+        type: String,
+        required: true
     }
 });
+const FormData = mongoose.model('FormData', userSchema);
 
-export default mongoose.model("User", userSchema);
+export default FormData;

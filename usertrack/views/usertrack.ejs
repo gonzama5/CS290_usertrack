@@ -1,13 +1,13 @@
-<%- include("header.ejs", { title: 'WOW'}) %>
+<%- include("header.ejs", { title: 'COOKIES'}) %>
 
-<h1>
-    COOKIES ASSIGNMENT
-</h1>
+<h1>COOKIES ASSIGNMENT</h1>
 <hr>
 
 <div class="container">
+    <h2>View Count</h2>
     <p>You have viewed this page <span id="viewCount"><%= viewCount %></span> times on this computer!!!</p>
 </div>
+
 <script>
     function setCookie(name, value, days) {
         var expires = "";
@@ -22,7 +22,7 @@
     function getCookie(name) {
         var nameEQ = name + "=";
         var cookies = document.cookie.split(';');
-        for(var i = 0; i < cookies.length; i++) {
+        for (var i = 0; i < cookies.length; i++) {
             var cookie = cookies[i];
             while (cookie.charAt(0) == ' ') {
                 cookie = cookie.substring(1, cookie.length);
@@ -38,12 +38,46 @@
         var viewCountSpan = document.getElementById("viewCount");
         var viewCount = parseInt(getCookie("viewCount")) || <%= viewCount %>;
         viewCountSpan.textContent = viewCount;
-
-        setCookie("viewCount", viewCount,1);
+        setCookie("viewCount", viewCount, 1);
     });
 </script>
+
+<div class="container">
+    <h2>Session Use</h2>
+    <form action="/" method="POST">
+        <div id="text">
+            <fieldset>
+                <legend>Text Form</legend>
+
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" value="<%= formDataList.length > 0 ? formDataList[formDataList.length -1 ].name : '' %>"><br>
+            </fieldset>
+        </div>
+        <div id="radio">
+            <fieldset>
+                <legend>Button Form</legend>
+
+                <input type="radio" id="yes" name="choice" value="yes" <%= formDataList.length > 0 && formDataList[formDataList.length -1 ].choice === 'yes' ? 'checked' : '' %>>
+                <label for="yes">Yes</label><br>
+            
+                <input type="radio" id="no" name="choice" value="no" <%= formDataList.length > 0 && formDataList[formDataList.length -1 ].choice === 'no' ? 'checked' : '' %>>
+                <label for="no">No</label><br>
+            </fieldset>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2>Saved Data</h2>
+    <ul>
+        <% formDataList.forEach(function(formData) { %>
+            <li>Name: <%= formData.name %>, Choice: <%= formData.choice %></li>
+        <% }); %>
+    </ul>
+</div>
+
 <footer>
     <p>&#169; Copyright 2099 by GodinezINC. All rights reserved</p>
 </footer>
-</body>
-</html>
